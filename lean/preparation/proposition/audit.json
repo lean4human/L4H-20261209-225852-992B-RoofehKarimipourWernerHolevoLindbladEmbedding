@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both bounds appear with weak inequalities in the source. Set.Icc preserves both endpoints.",
+      "clause": "parameter-interval",
+      "conclusion": "The consequent for each admitted parameter classifies the existence of a Lindbladian exponential for that channel.",
+      "definitions": "Set.Icc in the frozen target spells out the two inclusive inequalities in the cited paragraph.",
+      "dependencies": "This interval clause depends on the real-number order and Mathlib Set.Icc. Eq. (5) fixes the channel that the paragraph refers to.",
+      "hypotheses": "The lower bound is zero and the upper bound is two thirds. Both come from the last paragraph of Section 3.1.",
+      "nonvacuity": "The hypothesis admits zero and positive values such as one third, so the universal premise has instances.",
+      "quantifiers": "Lean quantifies over every real noise parameter and makes interval membership the premise of the pointwise statement.",
+      "scope_and_credit": "Roofeh and Karimipour posed the question on this interval in arXiv:2310.15353v7. Eq. (21) gives their separate larger-noise observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero this formula gives the identity map. At two thirds its symmetric traceless multiplier from Eq. (19) vanishes.",
+      "clause": "channel",
+      "conclusion": "The coefficients are one minus x, minus x over two and plus x over two in that order, which agrees with Eq. (5).",
+      "definitions": "LinearMap.id, transposeLinearEquiv and traceLinearMap smulRight 1 encode X, the ordinary transpose and the ordinary trace times the identity matrix.",
+      "dependencies": "The frozen definition uses complex scalar multiplication, ordinary transpose and trace, and the three-by-three matrix identity supplied by Mathlib.",
+      "hypotheses": "The channel formula is defined for all real parameters in Lean. The source gives the physical family on the unit interval, and the target restricts to its stated closed subinterval.",
+      "nonvacuity": "Every qutrit matrix, including each of the nine matrix units, can be used as an input to the displayed linear map.",
+      "quantifiers": "For each real parameter, the formula defines a complex-linear map on every three-by-three complex matrix.",
+      "scope_and_credit": "Eq. (5) is the definition by Roofeh and Karimipour. Their operator-space conventions in Section 3 support using the complex-linear channel on the full matrix space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 permits an empty jump family, with the empty sum equal to zero. This includes the Hamiltonian-only case.",
+      "clause": "gksl-generator",
+      "conclusion": "IsGKSLGenerator is exactly the existence predicate for this GKSL representation. The target uses it as one conjunct of the embedding witness.",
+      "definitions": "The commutator has coefficient minus i. Each summand uses the conjugate transpose and subtracts half the two ordered anticommutator products.",
+      "dependencies": "The predicate uses Mathlib matrix multiplication, conjugate transpose, the Hermitian predicate and finite sums over Fin m.",
+      "hypotheses": "The Hamiltonian is Hermitian and the jump family is finite. The displayed expression specifies the action of a complex-linear endomorphism on all matrices.",
+      "nonvacuity": "The choice m equal to zero and H equal to zero gives the zero endomorphism and is the witness used for the zero-noise case.",
+      "quantifiers": "For a witness G there exist a natural number, a Hermitian matrix and a family indexed by Fin m. The equality for G X ranges over every X.",
+      "scope_and_credit": "The paper asks about Lindbladian dynamics. The frozen README supplies the standard finite-dimensional GKSL specification matched by the frozen Lean definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponential of the zero endomorphism is the identity. Every matrix exponential is invertible, which covers the singular upper endpoint in the fixed result.",
+      "clause": "matrix-exponential",
+      "conclusion": "The proposition compares the transported ordinary matrix exponential of G with the channel by equality of linear maps.",
+      "definitions": "The matrix-unit basis has nine elements. LinearMap.toMatrixAlgEquiv transports G to a nine-by-nine matrix and its inverse transports NormedSpace.exp back.",
+      "dependencies": "The definition uses Mathlib Matrix.stdBasis, LinearMap.toMatrixAlgEquiv and NormedSpace.exp with matrix operator norms.",
+      "hypotheses": "The transported exponential acts on the same full complex qutrit matrix space as G and the channel. Its definition uses no further hypothesis on G.",
+      "nonvacuity": "The standard matrix units form a basis, so the exponential represents an actual endomorphism. At G equal to zero it gives the identity.",
+      "quantifiers": "The exponential is defined for every complex-linear endomorphism G. Its equality with the channel as an endomorphism covers every input matrix.",
+      "scope_and_credit": "The paper requests an exponential of Lindbladian dynamics. The chosen time-one expression also covers any positive finite time by scaling the Hamiltonian by time and each jump by its square root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed result excludes the upper endpoint and the open interior in the forward direction, and supplies the identity-channel embedding at zero in the reverse direction.",
+      "clause": "embedding-classification",
+      "conclusion": "The forward implication forces zero noise whenever an embedding exists. The reverse implication supplies an embedding at zero noise.",
+      "definitions": "The left side combines IsGKSLGenerator with equality between generatorExp G and wernerHolevo x, all in the same endomorphism space.",
+      "dependencies": "The proposition uses the three locally defined operators. The solution points to NoisyWernerHolevoLindbladEmbedding.result, whose claim unfolds to the same formula.",
+      "hypotheses": "The only outer premise is membership in the closed interval. A witness must satisfy the GKSL predicate and the exact exponential equality at that parameter.",
+      "nonvacuity": "The equivalence makes an affirmative assertion at zero. The fixed result supplies the zero generator and the channel there is the identity.",
+      "quantifiers": "For each real x in the interval, Lean places the existential witness G and its two conditions on the left of an equivalence to x equal to zero.",
+      "scope_and_credit": "Roofeh and Karimipour asked the original interval question. The frozen zero-only hypothesis encodes an answer to it, established by the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "749889e92f8bd9ad4d179b641b6ffac6566742ba03258b61c525a4eeffbe28b2",
+  "repository": "lean4human/L4H-20261209-225852-992B-RoofehKarimipourWernerHolevoLindbladEmbedding",
+  "reviewer_operation": "site-review-wgpX_k2WsB-sBhTlMdKr4t5aoGMEcjGxtDF6Ts_MAU0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Section 3.1 question supplies the closed real interval and the Lindbladian exponential predicate. The frozen README gives the channel from Eq. (5), its full complex matrix domain, the finite GKSL witness and the matrix-basis exponential. The frozen Target records all of these and asks for the parameter set in the form of an equivalence with zero. Both endpoints, the arbitrary finite jump family including the empty case, and equality on every input are covered by the audited clauses.",
+  "source_digest": "165f9994f0c788225fb3dc8709be111b648f54af140e4d38e1b6a9261ea60bd0",
+  "target_id": "proposition"
+}

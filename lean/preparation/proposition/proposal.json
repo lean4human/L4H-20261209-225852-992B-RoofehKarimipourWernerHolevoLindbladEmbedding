@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The question remains whether, within the range of $0\\leq x\\leq \\frac{2}{3}$, the channel can be described as the exponential of Lindbladian dynamics. We will explore this question in our future work.",
+      "id": "parameter-interval",
+      "lean_fragment": "∀ x : ℝ, x ∈ Set.Icc 0 (2 / 3 : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $x\\in[0,2/3]$, consider the complex-linear channel on $M_3(\\mathbb C)$ given by\n\n$$\n\\Lambda_x(X)=(1-x)X-\\frac{x}{2}X^{\\mathsf T}+\\frac{x}{2}\\operatorname{tr}(X)I_3.\n$$",
+      "id": "channel",
+      "lean_fragment": "noncomputable def RoofehKarimipourWernerHolevo.wernerHolevo (x : ℝ) :\n    Module.End ℂ (Matrix (Fin 3) (Fin 3) ℂ) :=\n  (1 - (x : ℂ)) • LinearMap.id -\n    ((x : ℂ) / 2) • (Matrix.transposeLinearEquiv (Fin 3) (Fin 3) ℂ ℂ).toLinearMap +\n    ((x : ℂ) / 2) • (Matrix.traceLinearMap (Fin 3) ℂ ℂ).smulRight 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $X^{\\mathsf T}$ is the ordinary transpose, $\\operatorname{tr}$ is the ordinary matrix trace, $I_3$ is the identity matrix, and $V^\\dagger$ is the conjugate transpose of $V$. A GKSL generator is a complex-linear endomorphism $G$ of $M_3(\\mathbb C)$ for which there exist $m\\in\\mathbb N$, a Hermitian $H\\in M_3(\\mathbb C)$, and $V_1,\\ldots,V_m\\in M_3(\\mathbb C)$ such that, for every $X\\in M_3(\\mathbb C)$,\n\n$$\nG(X)=-i(HX-XH)+\\sum_{k=1}^{m}\n\\left(V_kXV_k^\\dagger-\\frac12\\left(V_k^\\dagger V_kX+XV_k^\\dagger V_k\\right)\\right).\n$$\n\nThe family may be empty.",
+      "id": "gksl-generator",
+      "lean_fragment": "def RoofehKarimipourWernerHolevo.IsGKSLGenerator (G : Module.End ℂ (Matrix (Fin 3) (Fin 3) ℂ)) : Prop :=\n  ∃ (m : ℕ) (H : Matrix (Fin 3) (Fin 3) ℂ)\n    (V : Fin m → Matrix (Fin 3) (Fin 3) ℂ), H.IsHermitian ∧\n      ∀ X, G X = -Complex.I • (H * X - X * H) +\n        ∑ k, (V k * X * (V k)ᴴ - (1 / 2 : ℂ) •\n          ((V k)ᴴ * V k * X + X * ((V k)ᴴ * V k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponential is the ordinary exponential of the $9\\times9$ matrix representing $G$ in the matrix-unit basis, transported back to an endomorphism. The embedding is an equality of maps on all of $M_3(\\mathbb C)$.",
+      "id": "matrix-exponential",
+      "lean_fragment": "noncomputable def RoofehKarimipourWernerHolevo.generatorExp (G : Module.End ℂ (Matrix (Fin 3) (Fin 3) ℂ)) :\n    Module.End ℂ (Matrix (Fin 3) (Fin 3) ℂ) :=\n  (LinearMap.toMatrixAlgEquiv (Matrix.stdBasis ℂ (Fin 3) (Fin 3))).symm\n    (NormedSpace.exp\n      (LinearMap.toMatrixAlgEquiv (Matrix.stdBasis ℂ (Fin 3) (Fin 3)) G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For which values of $x$ does there exist a time-independent Gorini–Kossakowski–Sudarshan–Lindblad (GKSL) generator $G$ on this space with $\\exp(G)=\\Lambda_x$? Is $x=0$ the only such value?",
+      "id": "embedding-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℝ, x ∈ Set.Icc 0 (2 / 3 : ℝ) →\n    ((∃ G, RoofehKarimipourWernerHolevo.IsGKSLGenerator G ∧\n      RoofehKarimipourWernerHolevo.generatorExp G = RoofehKarimipourWernerHolevo.wernerHolevo x) ↔ x = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5255c440e853d34931fa3830b2b8e088ed45685c",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the full pointwise classification on the closed interval. The fixed TrureTuring theorem establishes that a generator exists exactly at zero noise, including the exclusion of the singular upper endpoint.",
+      "credit": "Shayan Roofeh and Vahid Karimipour defined the channel in Eq. (5) and posed the embeddability question in the closing paragraph of Section 3.1 of arXiv:2310.15353v7. TrureTuring supplied the formal classification recorded at the fixed revision.",
+      "motivation": "The question asks when a noisy qutrit channel can arise exactly at positive finite time from a single time-independent GKSL generator. The determinant test in the paper covers the larger-noise range, leaving the closed interval from zero to two thirds for this question.",
+      "statement": "For each real $x\\in[0,2/3]$, consider the complex-linear channel on $M_3(\\mathbb C)$ given by\n\n$$\n\\Lambda_x(X)=(1-x)X-\\frac{x}{2}X^{\\mathsf T}+\\frac{x}{2}\\operatorname{tr}(X)I_3.\n$$\n\nFor which values of $x$ does there exist a time-independent Gorini–Kossakowski–Sudarshan–Lindblad (GKSL) generator $G$ on this space with $\\exp(G)=\\Lambda_x$? Is $x=0$ the only such value?",
+      "title": "Lindblad embeddability of the noisy qutrit Werner–Holevo channel"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画闭区间内每个实参数的可嵌入性。TrureTuring 的固定定理证明生成元恰在零噪声时存在，并排除信道奇异的上端点。",
+      "credit": "Shayan Roofeh 和 Vahid Karimipour 在 arXiv:2310.15353v7 式 (5) 定义信道，并在第 3.1 节末段提出可嵌入性问题。TrureTuring 的固定版本给出了该区间的形式化分类。",
+      "motivation": "这道题询问带噪三能级信道何时能由单个与时间无关的 GKSL 生成元在正的有限时间内精确产生。原论文的负行列式判据覆盖较大的噪声参数，随后留下从零到三分之二的闭区间。",
+      "statement": "对每个实数 $x\\in[0,2/3]$，考虑 $M_3(\\mathbb C)$ 上的复线性信道\n\n$$\n\\Lambda_x(X)=(1-x)X-\\frac{x}{2}X^{\\mathsf T}+\\frac{x}{2}\\operatorname{tr}(X)I_3.\n$$\n\n对哪些 $x$，存在该空间上与时间无关的 Gorini–Kossakowski–Sudarshan–Lindblad（GKSL）生成元 $G$，使 $\\exp(G)=\\Lambda_x$？$x=0$ 是否为唯一满足条件的参数？",
+      "title": "带噪三能级 Werner–Holevo 信道的 Lindblad 可嵌入性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225852-992B-RoofehKarimipourWernerHolevoLindbladEmbedding",
+  "review_scope": {
+    "boundary_cases": "Both zero and two thirds belong to Set.Icc. The declared result handles the identity channel at zero, the singular channel at two thirds and every parameter strictly between them.",
+    "correspondence": {
+      "conclusion": "For each real parameter in the interval, existence of a GKSL generator whose exponential equals the channel is equivalent to that parameter being zero. The fixed upstream statement proves both directions.",
+      "correspondence": "The channel has identity, ordinary transpose and scalar trace terms with coefficients one minus x, minus x over two and plus x over two. The GKSL predicate and transported exponential then give exactly the embedding relation being classified.",
+      "definitions": "The target uses the complex-linear extension of Eq. (5) to all qutrit matrices. The README makes the finite-dimensional GKSL form explicit and defines the exponential through the matrix of the endomorphism in the matrix-unit basis.",
+      "hypotheses": "The real parameter must belong to the closed interval. A witness is an endomorphism with a Hermitian Hamiltonian and some finite family of jump matrices, and its displayed action must hold for every complex qutrit matrix.",
+      "reviewer": "site-review-wgpX_k2WsB-sBhTlMdKr4t5aoGMEcjGxtDF6Ts_MAU0",
+      "scope": "The target treats exact equality of the qutrit channel with the exponential of one time-independent generator. The authors give the negative-determinant observation for the larger-noise range and leave this interval open. The zero-only classification is credited to TrureTuring.",
+      "source_statement": "The last paragraph of Section 3.1, p. 4, after Eq. (21), asks whether the channel is a Lindbladian exponential for noise in the closed interval from zero through two thirds. Eq. (5), p. 2, supplies the channel."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the three operators locally. The proposed proof separately imports the fixed TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "The parameter is real, the carrier is the space of complex three-by-three matrices, and both generator and channel are complex-linear endomorphisms on that full space.",
+    "nonvacuity": "Zero lies in the stated interval. The zero endomorphism has the required GKSL form with zero Hamiltonian and an empty jump family, and its exponential is the identity channel at zero noise.",
+    "preparer": "site-publication-5255c440e853d34931fa3830b2b8e088ed45685c",
+    "reviewer": "site-review-wgpX_k2WsB-sBhTlMdKr4t5aoGMEcjGxtDF6Ts_MAU0",
+    "source_sha256": "165f9994f0c788225fb3dc8709be111b648f54af140e4d38e1b6a9261ea60bd0",
+    "target_digest": "f281c6144c50423b930a5a9dc5f4ab12950bb20549b6188c6fb1b1b0fefa5939"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shayan Roofeh",
+      "Vahid Karimipour"
+    ],
+    "locator": "arXiv:2310.15353v7, §3.1 “Spectral properties of the channel”, p. 4, final paragraph after Eq. (21). The channel is defined in §1, p. 2, Eq. (5).",
+    "path": "README.md",
+    "prior_credit": "Roofeh and Karimipour derive the spectral multipliers and the determinant in Eqs. (19)–(20), obtain the negative determinant for 2/3 < x ≤ 1 in Eq. (21), and leave embeddability on [0, 2/3] open. The TrureTuring team proves the classification on [0, 2/3] in NoisyWernerHolevoLindbladEmbedding.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "5255c440e853d34931fa3830b2b8e088ed45685c",
+    "sha256": "165f9994f0c788225fb3dc8709be111b648f54af140e4d38e1b6a9261ea60bd0"
+  },
+  "source_digest": "165f9994f0c788225fb3dc8709be111b648f54af140e4d38e1b6a9261ea60bd0",
+  "sources": {
+    "README.md": {
+      "sha256": "165f9994f0c788225fb3dc8709be111b648f54af140e4d38e1b6a9261ea60bd0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Matrix.Norms.Operator\n\n/- Definitions adapted from TrureTuring at b253d330cf4d798996da941c53ba792e34f46e40,\n   D5/S3/Quantum/QuantumChannels/NoisyWernerHolevoLindbladEmbedding.lean. -/\n\n/-- The noisy Werner–Holevo map on qutrit matrices. -/\nnoncomputable def RoofehKarimipourWernerHolevo.wernerHolevo (x : ℝ) :\n    Module.End ℂ (Matrix (Fin 3) (Fin 3) ℂ) :=\n  (1 - (x : ℂ)) • LinearMap.id -\n    ((x : ℂ) / 2) • (Matrix.transposeLinearEquiv (Fin 3) (Fin 3) ℂ ℂ).toLinearMap +\n    ((x : ℂ) / 2) • (Matrix.traceLinearMap (Fin 3) ℂ ℂ).smulRight 1\n\n/-- A generator with a Hermitian Hamiltonian and finitely many GKSL jump matrices. -/\ndef RoofehKarimipourWernerHolevo.IsGKSLGenerator (G : Module.End ℂ (Matrix (Fin 3) (Fin 3) ℂ)) : Prop :=\n  ∃ (m : ℕ) (H : Matrix (Fin 3) (Fin 3) ℂ)\n    (V : Fin m → Matrix (Fin 3) (Fin 3) ℂ), H.IsHermitian ∧\n      ∀ X, G X = -Complex.I • (H * X - X * H) +\n        ∑ k, (V k * X * (V k)ᴴ - (1 / 2 : ℂ) •\n          ((V k)ᴴ * V k * X + X * ((V k)ᴴ * V k)))\n\n/-- The ordinary exponential in the matrix-unit basis, transported back to matrices. -/\nnoncomputable def RoofehKarimipourWernerHolevo.generatorExp (G : Module.End ℂ (Matrix (Fin 3) (Fin 3) ℂ)) :\n    Module.End ℂ (Matrix (Fin 3) (Fin 3) ℂ) :=\n  (LinearMap.toMatrixAlgEquiv (Matrix.stdBasis ℂ (Fin 3) (Fin 3))).symm\n    (NormedSpace.exp\n      (LinearMap.toMatrixAlgEquiv (Matrix.stdBasis ℂ (Fin 3) (Fin 3)) G))\n\n/-- Embeddability on the source's remaining parameter interval. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, x ∈ Set.Icc 0 (2 / 3 : ℝ) →\n    ((∃ G, RoofehKarimipourWernerHolevo.IsGKSLGenerator G ∧\n      RoofehKarimipourWernerHolevo.generatorExp G = RoofehKarimipourWernerHolevo.wernerHolevo x) ↔ x = 0)\n",
+    "state": "preparing",
+    "target_digest": "f281c6144c50423b930a5a9dc5f4ab12950bb20549b6188c6fb1b1b0fefa5939"
+  },
+  "target_id": "proposition"
+}

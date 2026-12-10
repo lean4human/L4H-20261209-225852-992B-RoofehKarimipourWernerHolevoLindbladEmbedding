@@ -24,6 +24,30 @@
           "value": "该分类确定这一族三能级噪声信道中哪些能由单个时间无关的 Lindblad 生成元在有限时间内精确产生。区间内部的行列式为正，可以进一步比较两组衰减特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "Both zero and two thirds belong to Set.Icc. The declared result handles the identity channel at zero, the singular channel at two thirds and every parameter strictly between them.",
+        "correspondence": {
+          "conclusion": "For each real parameter in the interval, existence of a GKSL generator whose exponential equals the channel is equivalent to that parameter being zero. The fixed upstream statement proves both directions.",
+          "correspondence": "The channel has identity, ordinary transpose and scalar trace terms with coefficients one minus x, minus x over two and plus x over two. The GKSL predicate and transported exponential then give exactly the embedding relation being classified.",
+          "definitions": "The target uses the complex-linear extension of Eq. (5) to all qutrit matrices. The README makes the finite-dimensional GKSL form explicit and defines the exponential through the matrix of the endomorphism in the matrix-unit basis.",
+          "hypotheses": "The real parameter must belong to the closed interval. A witness is an endomorphism with a Hermitian Hamiltonian and some finite family of jump matrices, and its displayed action must hold for every complex qutrit matrix.",
+          "reviewer": "site-review-wgpX_k2WsB-sBhTlMdKr4t5aoGMEcjGxtDF6Ts_MAU0",
+          "scope": "The target treats exact equality of the qutrit channel with the exponential of one time-independent generator. The authors give the negative-determinant observation for the larger-noise range and leave this interval open. The zero-only classification is credited to TrureTuring.",
+          "source_statement": "The last paragraph of Section 3.1, p. 4, after Eq. (21), asks whether the channel is a Lindbladian exponential for noise in the closed interval from zero through two thirds. Eq. (5), p. 2, supplies the channel."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the three operators locally. The proposed proof separately imports the fixed TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "The parameter is real, the carrier is the space of complex three-by-three matrices, and both generator and channel are complex-linear endomorphisms on that full space.",
+        "evidence": {
+          "audit_sha256": "fe1db258e63be7bd6f6eb70826755cc05e2dc038af6106e9221cdb2e52b4cb87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "749889e92f8bd9ad4d179b641b6ffac6566742ba03258b61c525a4eeffbe28b2"
+        },
+        "nonvacuity": "Zero lies in the stated interval. The zero endomorphism has the required GKSL form with zero Hamiltonian and an empty jump family, and its exponential is the identity channel at zero noise.",
+        "preparer": "site-publication-5255c440e853d34931fa3830b2b8e088ed45685c",
+        "reviewer": "site-review-wgpX_k2WsB-sBhTlMdKr4t5aoGMEcjGxtDF6Ts_MAU0",
+        "source_sha256": "165f9994f0c788225fb3dc8709be111b648f54af140e4d38e1b6a9261ea60bd0",
+        "target_digest": "f281c6144c50423b930a5a9dc5f4ab12950bb20549b6188c6fb1b1b0fefa5939"
+      },
       "source": {
         "authors": [
           "Shayan Roofeh",
@@ -35,7 +59,7 @@
         "revision": "5255c440e853d34931fa3830b2b8e088ed45685c",
         "sha256": "165f9994f0c788225fb3dc8709be111b648f54af140e4d38e1b6a9261ea60bd0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f281c6144c50423b930a5a9dc5f4ab12950bb20549b6188c6fb1b1b0fefa5939"
     }
   }
